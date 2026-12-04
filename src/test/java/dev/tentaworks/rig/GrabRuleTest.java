@@ -34,7 +34,8 @@ class GrabRuleTest {
         Target pig = mob(0.9, 0.9, 10, 2);
         assertEquals(Verdict.LIGHT, check(pig));
         assertEquals(Verdict.GONE, check(new Target(false, true, false, false, false, false, false, 0, 0, 0, false, Double.MAX_VALUE, false)));
-        assertEquals(Verdict.PLAYER, check(new Target(true, false, true, false, false, false, false, 20, 0.6, 1.8, false, 2, true)));
+        // 补丁：玩家不再被拒绝，按普通生物规则判为轻目标
+        assertEquals(Verdict.LIGHT, check(new Target(true, false, true, false, false, false, false, 20, 0.6, 1.8, false, 2, true)));
         assertEquals(Verdict.NOT_LIVING, check(new Target(false, false, false, false, false, false, false, 0, 0.5, 0.5, false, 2, true)));
         assertEquals(Verdict.BOSS, check(new Target(true, false, false, false, false, true, false, 20, 0.9, 0.9, false, 2, true)));
         assertEquals(Verdict.DENIED, check(new Target(true, false, false, false, false, false, true, 20, 0.9, 0.9, false, 2, true)));

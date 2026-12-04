@@ -16,6 +16,7 @@
     "PlayerBackWearMixin",
     "PlayerFarUseMixin",
     "PlayerHandsMixin",
+    "PlayerPinnedMixin",
     "PlayerSneakMixin",
     "ServerEntitySentMixin",
     "ServerGamePacketListenerImplAccessor",

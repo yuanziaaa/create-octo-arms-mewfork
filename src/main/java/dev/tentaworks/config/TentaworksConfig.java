@@ -27,6 +27,10 @@ public final class TentaworksConfig {
     public static final ModConfigSpec.BooleanValue GRAB_SHIPS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> GRAB_DENIED;
     public static final ModConfigSpec.DoubleValue GRAB_MAX_HEARTS;
+    public static final ModConfigSpec.DoubleValue GRAB_PLAYER_LEASH;
+    public static final ModConfigSpec.DoubleValue GRAB_PLAYER_KP;
+    public static final ModConfigSpec.DoubleValue GRAB_PLAYER_KD;
+    public static final ModConfigSpec.DoubleValue GRAB_PLAYER_MAX_SPEED;
     public static final ModConfigSpec.DoubleValue GRAB_MASS_CAP_COPPER;
     public static final ModConfigSpec.DoubleValue GRAB_MASS_CAP_NETHERITE;
     public static final ModConfigSpec.DoubleValue GRAB_THROW_SPEED_COPPER;
@@ -82,6 +86,14 @@ public final class TentaworksConfig {
                 .translation(t + "grab.denied").defineListAllowEmpty("denied", GrabDeny.DEFAULTS, () -> GrabDeny.NEW_ENTRY, GrabDeny::valid);
         GRAB_MAX_HEARTS = b.comment("Mobs with more max health than this many hearts cannot be Grabbed (1 heart = 2 health). 0: no limit")
                 .translation(t + "grab.maxHearts").defineInRange("maxHearts", 50.0, 0.0, 1.0E6);
+        GRAB_PLAYER_LEASH = b.comment("How far a Grabbed player may struggle from the hold, blocks. 0 = rigid like a Grabbed mob: the position is set to the hold point every tick")
+                .translation(t + "grab.playerLeash").defineInRange("playerLeash", 0.0, 0.0, 8.0);
+        GRAB_PLAYER_KP = b.comment("Pull strength (PD proportional gain): velocity given per block of distance beyond the leash. Higher = snappier, too high = oscillation")
+                .translation(t + "grab.playerKp").defineInRange("playerKp", 0.35, 0.0, 2.0);
+        GRAB_PLAYER_KD = b.comment("Pull damping (PD derivative gain): resists the target's own velocity. Higher = less overshoot, too high = sluggish")
+                .translation(t + "grab.playerKd").defineInRange("playerKd", 0.5, 0.0, 3.0);
+        GRAB_PLAYER_MAX_SPEED = b.comment("Cap of the pull velocity, blocks per tick (1.2 = 24 blocks/s)")
+                .translation(t + "grab.playerMaxSpeed").defineInRange("playerMaxSpeed", 1.6, 0.05, 4.0);
         b.translation(t + "grab.massCap").push("massCap");
         GRAB_MASS_CAP_COPPER = b.comment("Heaviest Ship a Copper Rig can Grab, Sable mass").translation(t + "grab.massCap.copper").defineInRange("copper", 2000.0, 0.0, 1.0E6);
         GRAB_MASS_CAP_NETHERITE = b.comment("Heaviest Ship a Netherite Rig can Grab, Sable mass").translation(t + "grab.massCap.netherite").defineInRange("netherite", 6000.0, 0.0, 1.0E6);

@@ -1,6 +1,7 @@
 package dev.tentaworks.network;
 
 import dev.tentaworks.client.ActuatorClient;
+import dev.tentaworks.client.GrabbedClient;
 import dev.tentaworks.client.RigClient;
 import dev.tentaworks.rig.Grab;
 import dev.tentaworks.rig.RigServer;
@@ -13,7 +14,7 @@ public final class TentaworksNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("16");
+        PayloadRegistrar registrar = event.registrar("17");
         registrar.playToServer(RigMotionPacket.TYPE, RigMotionPacket.STREAM_CODEC,
                 (p, ctx) -> RigServer.onMotion((ServerPlayer) ctx.player(), p));
         registrar.playToServer(RigSettingsPacket.TYPE, RigSettingsPacket.STREAM_CODEC,
@@ -30,5 +31,7 @@ public final class TentaworksNetwork {
                 (p, ctx) -> ActuatorClient.onFarUse(p));
         registrar.playToClient(ActuatorFxPacket.TYPE, ActuatorFxPacket.STREAM_CODEC,
                 (p, ctx) -> ActuatorClient.onFx(p));
+        registrar.playToClient(GrabAnchorPacket.TYPE, GrabAnchorPacket.STREAM_CODEC,
+                (p, ctx) -> GrabbedClient.onAnchor(p));
     }
 }

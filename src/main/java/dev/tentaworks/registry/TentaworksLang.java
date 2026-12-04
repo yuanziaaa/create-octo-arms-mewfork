@@ -218,6 +218,10 @@ public final class TentaworksLang {
         REGISTRATE.addRawLang(cfg + "grab.ships", "Grab Ships");
         REGISTRATE.addRawLang(cfg + "grab.denied", "Mobs never Grabbed");
         REGISTRATE.addRawLang(cfg + "grab.maxHearts", "Most hearts to Grab");
+        REGISTRATE.addRawLang(cfg + "grab.playerLeash", "Held player leash");
+        REGISTRATE.addRawLang(cfg + "grab.playerKp", "Held player pull strength");
+        REGISTRATE.addRawLang(cfg + "grab.playerKd", "Held player pull damping");
+        REGISTRATE.addRawLang(cfg + "grab.playerMaxSpeed", "Held player pull speed cap");
         REGISTRATE.addRawLang(cfg + "grab.massCap", "Ship mass cap");
         REGISTRATE.addRawLang(cfg + "grab.massCap.copper", "Copper mass cap");
         REGISTRATE.addRawLang(cfg + "grab.massCap.netherite", "Netherite mass cap");
@@ -266,6 +270,10 @@ public final class TentaworksLang {
         REGISTRATE.addRawLang(cfg + "grab.ships.tooltip", "Grab may take Sable Ships (also needs Rigs grip Ships). Ignored without Sable");
         REGISTRATE.addRawLang(cfg + "grab.denied.tooltip", "Mobs that can never be Grabbed: entity ids (modid:entity) or every mob of a mod (modid:*). Ids of mods that are not installed are ignored");
         REGISTRATE.addRawLang(cfg + "grab.maxHearts.tooltip", "Mobs with more max health than this many hearts cannot be Grabbed (1 heart = 2 health). 0: no limit");
+        REGISTRATE.addRawLang(cfg + "grab.playerLeash.tooltip", "How far a Grabbed player may struggle from the hold, blocks. 0 = rigid like a Grabbed mob: the position is set to the hold point every tick");
+        REGISTRATE.addRawLang(cfg + "grab.playerKp.tooltip", "Pull strength (PD proportional gain): velocity given per block of distance beyond the leash. Higher = snappier, too high = oscillation");
+        REGISTRATE.addRawLang(cfg + "grab.playerKd.tooltip", "Pull damping (PD derivative gain): resists the target's own velocity. Higher = less overshoot, too high = sluggish");
+        REGISTRATE.addRawLang(cfg + "grab.playerMaxSpeed.tooltip", "Cap of the pull velocity, blocks per tick (1.2 = 24 blocks/s)");
         REGISTRATE.addRawLang(cfg + "grab.massCap.copper.tooltip", "Heaviest Ship a Copper Rig can Grab, Sable mass");
         REGISTRATE.addRawLang(cfg + "grab.massCap.netherite.tooltip", "Heaviest Ship a Netherite Rig can Grab, Sable mass");
         REGISTRATE.addRawLang(cfg + "grab.throwSpeed.copper.tooltip", "Throw speed of a Copper Rig, blocks per tick");

@@ -15,6 +15,7 @@ import dev.tentaworks.registry.TentaworksLang;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -419,6 +420,18 @@ public final class Grab {
      * still calm); it is then kept quiet: no target, no navigation, no walking or jumping, a Creeper's fuse back to zero.
      * A stale or spent Pinned is removed.
      */
+    /** @see #pinned(Mob) for a Grabbed player. */
+    public static boolean pinned(ServerPlayer player) {
+        Pinned p = player.getExistingDataOrNull(TentaworksAttachments.PINNED);
+        if (p == null || player.level().isClientSide()) return false;
+        Held h = p.held() ? HOLDS.get(p.holder()) : null;
+        if (p.held() ? h == null || h.target != player : !p.calm(player.level().getGameTime())) {
+            player.removeData(TentaworksAttachments.PINNED);
+            return false;
+        }
+        return true;
+    }
+
     public static boolean pinned(Mob mob) {
         Pinned p = mob.getExistingDataOrNull(TentaworksAttachments.PINNED);
         if (p == null || mob.level().isClientSide()) return false;
@@ -513,6 +526,9 @@ public final class Grab {
             mob.setData(TentaworksAttachments.PINNED, new Pinned(wearer.getUUID(), 0));
             mob.setTarget(null);
             mob.getNavigation().stop();
+        } else if (target instanceof ServerPlayer grabbed) {
+            // 玩家也标记为 Pinned：冻结他的移动包（视角仍可转）
+            grabbed.setData(TentaworksAttachments.PINNED, new Pinned(wearer.getUUID(), 0));
         }
         HOLDS.put(wearer.getUUID(), h);
         if (h.heavy) heavySpeed(wearer, true);
@@ -835,6 +851,10 @@ public final class Grab {
     public static boolean release(ServerPlayer wearer, String why, @Nullable Vec3 velocity) {
         Held h = HOLDS.remove(wearer.getUUID());
         if (h == null) return false;
+        if (h.target instanceof ServerPlayer grabbed) {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(grabbed,
+                    dev.tentaworks.network.GrabAnchorPacket.cleared());
+        }
         if (h.heavy) heavySpeed(wearer, false);
         if (h.ship != null) {
             if (h.ship.alive()) h.ship.velocity(velocity == null ? Vec3.ZERO : velocity.scale(20), Vec3.ZERO);
@@ -851,6 +871,7 @@ public final class Grab {
                 Impact.thrown(wearer, t, velocity);
             } else {
                 if (t instanceof Mob) t.setData(TentaworksAttachments.PINNED, new Pinned(wearer.getUUID(), t.level().getGameTime() + CALM_TICKS));
+                else t.removeData(TentaworksAttachments.PINNED);
                 if ("release".equals(why)) seat(wearer, t, h.seatEye == null ? wearer.getEyePosition() : h.seatEye,
                         h.seatLook == null ? wearer.getViewVector(1.0F) : h.seatLook);
             }
@@ -942,6 +963,11 @@ public final class Grab {
                 continue;
             }
             if (h.ship != null && h.ship.alive() && !reweigh(wearer, h)) continue;
+            // 被抓的玩家自己按 Shift 可以挣脱（自定义补丁）
+            if (h.ship == null && h.target instanceof Player held && held.isShiftKeyDown()) {
+                release(wearer, "escape", null);
+                continue;
+            }
             String why = Hold.ends(status(wearer, h));
             if (why != null) {
                 release(wearer, why, null);
@@ -981,11 +1007,36 @@ public final class Grab {
             h.centre = Hold.point(eye, look, yaw, t.getBbWidth(), t.getBbHeight(), side, d);
             to = Hold.sweep(level, t, Hold.place(level, t, h.centre.subtract(0, t.getBbHeight() / 2, 0)));
         }
-        t.setPos(to.x, to.y, to.z);
-        t.setDeltaMovement(Vec3.ZERO);
-        t.resetFallDistance();
-        if (t instanceof Mob mob) mob.getNavigation().stop();
-        ((ServerLevel) level).getChunkSource().broadcast(t, new ClientboundTeleportEntityPacket(t));
+        if (t instanceof ServerPlayer sp) {
+            // 玩家的位置由他自己的客户端决定：服务端设速度会被忽略，逐 tick 瞬移又会抖。
+            // 所以把锚点和 PD 参数发给他，由他的客户端施力 —— 客户端权威才真的动得起来。
+            double leash = TentaworksConfig.value(TentaworksConfig.GRAB_PLAYER_LEASH);
+            double kp = TentaworksConfig.value(TentaworksConfig.GRAB_PLAYER_KP);
+            double kd = TentaworksConfig.value(TentaworksConfig.GRAB_PLAYER_KD);
+            double vmax = TentaworksConfig.value(TentaworksConfig.GRAB_PLAYER_MAX_SPEED);
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp,
+                    dev.tentaworks.network.GrabAnchorPacket.of(to.x, to.y, to.z, leash, kp, kd, vmax));
+            // Pinned 之后服务端收不到他的移动包，这里必须自己把服务端坐标同步到抓取点，
+            // 否则下一 tick 的 Hold.place/sweep 以旧坐标为基准，抓取点不前进 = "抓不走"。
+            sp.setPos(to.x, to.y, to.z);
+            sp.setDeltaMovement(Vec3.ZERO);
+            // Pinned 取消了原版移动包，实体跟踪不会自动同步位置；和抓实体一样手动广播，
+            // 否则旁观者（包括穿戴者自己）看到的人会停在原地。
+            ((ServerLevel) level).getChunkSource().broadcast(sp, new ClientboundTeleportEntityPacket(sp));
+            // 兜底：客户端没接住/掉线前脱节太远才瞬移
+            if (sp.position().distanceTo(to) > Math.max(leash + 6.0, 8.0)) {
+                sp.connection.teleport(to.x, to.y, to.z, sp.getYRot(), sp.getXRot());
+                sp.setDeltaMovement(Vec3.ZERO);
+            }
+            sp.setSprinting(false);
+            sp.resetFallDistance();
+        } else {
+            t.setPos(to.x, to.y, to.z);
+            t.setDeltaMovement(Vec3.ZERO);
+            t.resetFallDistance();
+            if (t instanceof Mob mob) mob.getNavigation().stop();
+            ((ServerLevel) level).getChunkSource().broadcast(t, new ClientboundTeleportEntityPacket(t));
+        }
         SENT.put(t, t.position());
         far(wearer, h, t.getBoundingBox().getCenter());
         if (h.placeTo != null && h.placeTicks >= SetDown.CARRY_TICKS) release(wearer, "release", null);

@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 
 /**
- * Who the Actuators may Grab, as a pure function of what the server sees (CONTEXT: Grab). A living mob, never a player,
+ * Who the Actuators may Grab, as a pure function of what the server sees (CONTEXT: Grab). A living entity (players too),
  * never a boss ({@code tentaworks:bosses}), nothing the Server Config denies ({@code grab.denied}, or max health over
  * {@code grab.maxHearts}), nothing riding or ridden, nothing held by another wearer, another player's tamed, owned or leashed
  * animal only with {@code grab.tamedOthers}; some point of its box within Reach + {@value #SLACK} of the body ({@link ActuatorReach}) and in sight of it. A light target ({@link #light}) takes
@@ -48,7 +48,6 @@ public final class GrabRule {
 
     public static Verdict check(Target t, Rules r) {
         if (t.gone()) return Verdict.GONE;
-        if (t.player()) return Verdict.PLAYER;
         if (!t.living()) return Verdict.NOT_LIVING;
         if (t.boss()) return Verdict.BOSS;
         if (t.denied() || r.maxHealth() > 0 && t.maxHealth() > r.maxHealth() + EPS) return Verdict.DENIED;
