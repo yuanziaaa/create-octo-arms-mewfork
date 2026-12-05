@@ -4,6 +4,11 @@
 
 # Create: Octo Arms
 
+> **This is a fork.** [`yuanziaaa/create-octo-arms-mewfork`](https://github.com/yuanziaaa/create-octo-arms-mewfork)
+> is a private fork of [SenDeliver/create-octo-arms](https://github.com/SenDeliver/create-octo-arms)
+> carrying the **mew patch** (players can be Grabbed). It is not an official release and is not
+> supported upstream; see [FORK.md](FORK.md) for what changed and how to build it.
+
 A Create Backtank with four pneumatic **Tentacles** that carry you over floors, walls and ceilings. Fit two **Actuators** on top and it also mines, builds, fights, grabs and throws at a distance.
 
 For Minecraft **1.21.1** (NeoForge) and **1.20.1** (Forge), see [Downloads](#downloads).
