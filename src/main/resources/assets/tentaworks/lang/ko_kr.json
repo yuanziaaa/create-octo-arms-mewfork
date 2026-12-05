@@ -276,5 +276,13 @@
   "tentaworks.actuators.furled": "액추에이터를 접었습니다: %s 키로 폅니다",
   "tentaworks.actuators.unfurled": "액추에이터를 폈습니다",
   "tentaworks.refusal.grab.furled": "액추에이터가 접혀 있습니다: 움켜쥐려면 펴세요",
-  "tentaworks.stats.actuators_furled": "접힘: 펼 때까지 꺼짐"
+  "tentaworks.stats.actuators_furled": "접힘: 펼 때까지 꺼짐",
+  "tentaworks.configuration.grab.playerLeash": "Held player leash",
+  "tentaworks.configuration.grab.playerLeash.tooltip": "How far a Grabbed player may struggle from the hold, blocks. 0 = rigid like a Grabbed mob: the position is set to the hold point every tick",
+  "tentaworks.configuration.grab.playerKp": "Held player pull strength",
+  "tentaworks.configuration.grab.playerKp.tooltip": "Pull strength (PD proportional gain): velocity given per block of distance beyond the leash. Higher = snappier, too high = oscillation",
+  "tentaworks.configuration.grab.playerKd": "Held player pull damping",
+  "tentaworks.configuration.grab.playerKd.tooltip": "Pull damping (PD derivative gain): resists the target's own velocity. Higher = less overshoot, too high = sluggish",
+  "tentaworks.configuration.grab.playerMaxSpeed": "Held player pull speed cap",
+  "tentaworks.configuration.grab.playerMaxSpeed.tooltip": "Cap of the pull velocity, blocks per tick (1.2 = 24 blocks/s)"
 }

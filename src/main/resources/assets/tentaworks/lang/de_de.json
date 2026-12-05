@@ -276,5 +276,13 @@
   "tentaworks.actuators.furled": "Aktuatoren eingerollt: %s rollt sie aus",
   "tentaworks.actuators.unfurled": "Aktuatoren ausgerollt",
   "tentaworks.refusal.grab.furled": "Aktuatoren eingerollt: Rolle sie aus, um zu packen",
-  "tentaworks.stats.actuators_furled": "Eingerollt: aus, bis sie ausgerollt werden"
+  "tentaworks.stats.actuators_furled": "Eingerollt: aus, bis sie ausgerollt werden",
+  "tentaworks.configuration.grab.playerLeash": "Held player leash",
+  "tentaworks.configuration.grab.playerLeash.tooltip": "How far a Grabbed player may struggle from the hold, blocks. 0 = rigid like a Grabbed mob: the position is set to the hold point every tick",
+  "tentaworks.configuration.grab.playerKp": "Held player pull strength",
+  "tentaworks.configuration.grab.playerKp.tooltip": "Pull strength (PD proportional gain): velocity given per block of distance beyond the leash. Higher = snappier, too high = oscillation",
+  "tentaworks.configuration.grab.playerKd": "Held player pull damping",
+  "tentaworks.configuration.grab.playerKd.tooltip": "Pull damping (PD derivative gain): resists the target's own velocity. Higher = less overshoot, too high = sluggish",
+  "tentaworks.configuration.grab.playerMaxSpeed": "Held player pull speed cap",
+  "tentaworks.configuration.grab.playerMaxSpeed.tooltip": "Cap of the pull velocity, blocks per tick (1.2 = 24 blocks/s)"
 }

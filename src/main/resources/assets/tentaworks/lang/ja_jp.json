@@ -276,5 +276,13 @@
   "tentaworks.actuators.furled": "アクチュエーターを畳みました：%s で広げます",
   "tentaworks.actuators.unfurled": "アクチュエーターを広げました",
   "tentaworks.refusal.grab.furled": "アクチュエーターが畳まれています：つかむには広げてください",
-  "tentaworks.stats.actuators_furled": "畳み中：広げるまで停止"
+  "tentaworks.stats.actuators_furled": "畳み中：広げるまで停止",
+  "tentaworks.configuration.grab.playerLeash": "Held player leash",
+  "tentaworks.configuration.grab.playerLeash.tooltip": "How far a Grabbed player may struggle from the hold, blocks. 0 = rigid like a Grabbed mob: the position is set to the hold point every tick",
+  "tentaworks.configuration.grab.playerKp": "Held player pull strength",
+  "tentaworks.configuration.grab.playerKp.tooltip": "Pull strength (PD proportional gain): velocity given per block of distance beyond the leash. Higher = snappier, too high = oscillation",
+  "tentaworks.configuration.grab.playerKd": "Held player pull damping",
+  "tentaworks.configuration.grab.playerKd.tooltip": "Pull damping (PD derivative gain): resists the target's own velocity. Higher = less overshoot, too high = sluggish",
+  "tentaworks.configuration.grab.playerMaxSpeed": "Held player pull speed cap",
+  "tentaworks.configuration.grab.playerMaxSpeed.tooltip": "Cap of the pull velocity, blocks per tick (1.2 = 24 blocks/s)"
 }

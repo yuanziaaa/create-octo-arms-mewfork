@@ -276,5 +276,13 @@
   "tentaworks.actuators.furled": "执行臂已收起：按 %s 展开",
   "tentaworks.actuators.unfurled": "执行臂已展开",
   "tentaworks.refusal.grab.furled": "执行臂已收起：展开后才能抓取",
-  "tentaworks.stats.actuators_furled": "已收起：展开前停用"
+  "tentaworks.stats.actuators_furled": "已收起：展开前停用",
+  "tentaworks.configuration.grab.playerLeash": "被抓玩家活动半径",
+  "tentaworks.configuration.grab.playerLeash.tooltip": "被抓玩家可偏离抓取点的距离（格）。0 = 与抓生物一样刚性：每 tick 直接对齐到抓取点",
+  "tentaworks.configuration.grab.playerKp": "被抓玩家牵引力",
+  "tentaworks.configuration.grab.playerKp.tooltip": "牵引强度（PD 比例增益）：每超出活动半径一格给出的速度。越高越跟手，过高会震荡",
+  "tentaworks.configuration.grab.playerKd": "被抓玩家牵引阻尼",
+  "tentaworks.configuration.grab.playerKd.tooltip": "牵引阻尼（PD 微分增益）：抵抗目标自身的速度。越高越少过冲，过高会发滞",
+  "tentaworks.configuration.grab.playerMaxSpeed": "被抓玩家牵引速度上限",
+  "tentaworks.configuration.grab.playerMaxSpeed.tooltip": "牵引速度上限，格/tick（1.2 = 24 格/秒）"
 }
