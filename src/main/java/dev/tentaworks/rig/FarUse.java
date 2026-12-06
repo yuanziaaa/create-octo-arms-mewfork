@@ -4,6 +4,7 @@ import com.simibubi.create.AllItems;
 import dev.tentaworks.TentaworksIds;
 import dev.tentaworks.compat.BetterCombat;
 import dev.tentaworks.compat.ShipFrames;
+import dev.tentaworks.compat.SuperbWarfare;
 import dev.tentaworks.config.TentaworksConfig;
 import dev.tentaworks.network.FarUsePacket;
 import dev.tentaworks.registry.TentaworksLang;
@@ -189,13 +190,19 @@ public final class FarUse {
         boolean on = lifting(player);
         double reach = on ? ActuatorReach.pickRange(TentacleRigItem.reach(player)) : 0;
         lift(player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE), REACH_ID, reach);
-        lift(player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE), ENTITY_ID, liftsEntities(on, BetterCombat.weapon(player.getMainHandItem())) ? reach : 0);
+        lift(player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE), ENTITY_ID, liftsEntities(on, ownHandWeapon(player.getMainHandItem())) ? reach : 0);
         keepMining(player, on);
     }
 
-    /** The entity range is lifted with the block range, but not for a Better Combat weapon in the main hand: Better Combat owns its range. */
-    public static boolean liftsEntities(boolean lifting, boolean betterCombatWeapon) {
-        return lifting && !betterCombatWeapon;
+    /** The entity range is lifted with the block range, but not for an item another mod owns in the main hand: Better Combat
+     * owns a Better Combat weapon's range, Superb Warfare owns a gun's hits. */
+    public static boolean liftsEntities(boolean lifting, boolean ownHandWeapon) {
+        return lifting && !ownHandWeapon;
+    }
+
+    /** The main-hand item is one whose hits and range another mod owns (Better Combat weapon or Superb Warfare gun). */
+    public static boolean ownHandWeapon(ItemStack stack) {
+        return BetterCombat.weapon(stack) || SuperbWarfare.gun(stack);
     }
 
     /** While a far block is mined the main-hand Actuator stays at it: the {@link FarUsePacket} is told again before its ttl runs out. */

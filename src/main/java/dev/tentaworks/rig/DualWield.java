@@ -1,6 +1,7 @@
 package dev.tentaworks.rig;
 
 import dev.tentaworks.compat.BetterCombat;
+import dev.tentaworks.compat.SuperbWarfare;
 import dev.tentaworks.config.TentaworksConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -72,9 +73,10 @@ public final class DualWield {
                 player.getOffhandItem().isEmpty());
     }
 
-    /** Dual Wield adds to a hit: {@link #on}, and no Better Combat weapon in either hand (Better Combat owns the swing and the hit). */
+    /** Dual Wield adds to a hit: {@link #on}, and no Better Combat weapon or Superb Warfare gun in either hand (both mods own those hits). */
     public static boolean melee(Player player) {
-        return on(player) && !BetterCombat.weapon(player.getMainHandItem()) && !BetterCombat.weapon(player.getOffhandItem());
+        return on(player) && !BetterCombat.weapon(player.getMainHandItem()) && !BetterCombat.weapon(player.getOffhandItem())
+                && !SuperbWarfare.gun(player.getMainHandItem()) && !SuperbWarfare.gun(player.getOffhandItem());
     }
 
     /** A tool of this base speed on a block is effective there: it beats a bare hand (vanilla adds Efficiency only then). */
