@@ -25,6 +25,7 @@ part of upstream and are not endorsed by its author.
 | Network | `GrabAnchorPacket` (8 fields, hand-written `StreamCodec`, no `composite`), registered clientbound. **The payload registrar goes 16 → 17**: mixed builds cannot join, which is intended. |
 | Config | `grab.playerLeash` (0 = rigid), `grab.playerKp`, `grab.playerKd`, `grab.playerMaxSpeed`; served from the server config, no client config. |
 | Compat | Superb Warfare guns (tag `#superbwarfare:gun`) stay in the wearer's own hand like TACZ guns: no Actuator carries one, Dual Wield adds nothing to its hits and Far Use lends it no entity reach. |
+| Compat | FTB Ultimine: the drops and XP of a chain-mined vein are recalled to the wearer (Ultimine re-drops them at the first block). |
 | Meta | Display name `Create: Octo Arms (mew patch)`, version suffix `-mew`, the `MEW PATCH` paragraph in the mod description, fork URLs, and the upstream `updateJSONURL` removed so launchers do not offer the official jar as an update. |
 
 The client and the server must run the **same build**. Replacing only one side fails the payload

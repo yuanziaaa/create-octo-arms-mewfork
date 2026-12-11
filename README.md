@@ -252,6 +252,7 @@ Limits: Ships with a scale other than 1 are ignored. Other players on a fast Shi
 | **Curios** (optional) | The Rig fits the back slot, so a chestplate stays on |
 | **Better Combat** (optional, 1.21.1) | A Better Combat weapon stays in your own hand: Better Combat owns its swing, hit and range (no Far Use reach for it, no Dual Wield bonus on its hits). The Actuators still show in first person. With one in the main hand there is no Throw (its swing can hit the held mob): Throw with an empty main hand or another item |
 | **Superb Warfare** (optional, 1.21.1) | A Superb Warfare gun stays in your own hand (tag `#superbwarfare:gun`), like a TACZ gun: no Actuator carries it, Dual Wield adds nothing to its hits and Far Use lends it no entity reach; Superb Warfare owns its aim, fire and animation |
+| **FTB Ultimine** (optional) | Chain-mined blocks are Actuator work too: their drops and XP are recalled to the wearer like a single Far Use block's drops |
 | **Claim and protection mods** | A Grab asks the loader's entity-interaction event first. Far Use goes through the vanilla block and entity events |
 
 Tested together with Elytra Slot, Sophisticated Backpacks and Carry On. Jade: no special support.
